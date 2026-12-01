@@ -7,33 +7,28 @@
 <title>Little Learners Playland</title>
 
 <style>
-* {
-    box-sizing: border-box;
-}
+* { box-sizing: border-box; }
 
 body {
     margin: 0;
     font-family: "Comic Sans MS", "Trebuchet MS", sans-serif;
     background: #fff8e8;
-    color: #50446c;
+    color: #55466f;
 }
 
 header {
     text-align: center;
     padding: 30px 15px;
-    background: linear-gradient(135deg, #ffb9d5, #bceeff, #fff1a9);
+    background: linear-gradient(135deg, #ffc5dd, #bceeff, #fff1a9);
 }
 
 header h1 {
-    font-size: clamp(2rem, 6vw, 3.5rem);
+    font-size: clamp(2rem, 6vw, 3.4rem);
     margin: 0;
     color: #694bb4;
 }
 
-header p {
-    font-size: 1.2rem;
-    margin: 10px 0;
-}
+header p { font-size: 1.2rem; }
 
 .score {
     display: inline-block;
@@ -42,7 +37,6 @@ header p {
     border-radius: 30px;
     font-size: 1.2rem;
     font-weight: bold;
-    margin-top: 10px;
     box-shadow: 0 4px 0 #e5d8f7;
 }
 
@@ -50,28 +44,24 @@ nav {
     display: flex;
     flex-wrap: wrap;
     justify-content: center;
-    gap: 12px;
-    padding: 20px;
+    gap: 10px;
+    padding: 18px;
 }
 
 nav button {
     background: white;
     border: 3px solid #e8d7ff;
     border-radius: 20px;
-    padding: 12px 20px;
+    padding: 12px 18px;
     font-family: inherit;
     font-size: 1rem;
     cursor: pointer;
-    transition: 0.2s;
 }
 
-nav button:hover {
-    transform: translateY(-3px);
-    background: #fff0fb;
-}
+nav button:hover { background: #fff0fb; transform: translateY(-2px); }
 
 main {
-    max-width: 1000px;
+    max-width: 1100px;
     margin: auto;
     padding: 15px;
 }
@@ -85,52 +75,40 @@ main {
     box-shadow: 0 6px 0 #eee1c8;
 }
 
-.welcome h2 {
-    color: #ff8c61;
-    font-size: 2rem;
-}
-
-.welcome p {
-    font-size: 1.2rem;
-}
+.welcome h2 { color: #ff8c61; font-size: 2rem; }
+.welcome p { font-size: 1.2rem; }
 
 .game-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-    gap: 20px;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 18px;
 }
 
 .game-card {
     border-radius: 25px;
     padding: 25px 18px;
     text-align: center;
-    min-height: 235px;
+    min-height: 225px;
     cursor: pointer;
-    transition: 0.2s;
     border: 4px solid white;
+    transition: 0.2s;
 }
 
-.game-card:hover {
-    transform: translateY(-5px) rotate(-1deg);
-}
+.game-card:hover { transform: translateY(-5px) rotate(-1deg); }
 
-.game-card h3 {
-    font-size: 1.4rem;
-    margin: 10px;
-}
-
-.game-card p {
-    font-size: 1rem;
-}
+.game-card h3 { font-size: 1.4rem; margin: 10px; }
+.game-card p { font-size: 1rem; }
 
 .card-color { background: #ffd9e8; }
 .card-shape { background: #d8f5ff; }
 .card-animal { background: #e4ddff; }
 .card-count { background: #fff1b9; }
+.card-bubble { background: #c9f7e7; }
+.card-frog { background: #d5f3b5; }
+.card-magic { background: #ffe0a8; }
+.card-balloon { background: #ffd1fa; }
 
-.card-emoji {
-    font-size: 4rem;
-}
+.card-emoji { font-size: 4rem; }
 
 .game-area {
     display: none;
@@ -142,17 +120,12 @@ main {
     box-shadow: 0 6px 0 #eee1c8;
 }
 
-.game-area.active {
-    display: block;
-}
+.game-area.active { display: block; }
 
-.game-area h2 {
-    color: #8458ca;
-    font-size: 2rem;
-}
+.game-area h2 { color: #8458ca; font-size: 2rem; }
 
 .question {
-    font-size: 1.6rem;
+    font-size: 1.5rem;
     font-weight: bold;
     margin: 20px 0;
 }
@@ -161,44 +134,49 @@ main {
     display: flex;
     flex-wrap: wrap;
     justify-content: center;
-    gap: 15px;
+    align-items: center;
+    gap: 13px;
     margin: 25px 0;
 }
 
 .choice {
-    min-width: 90px;
-    min-height: 90px;
+    min-width: 80px;
+    min-height: 80px;
     border-radius: 22px;
     border: 4px solid #f0e8ff;
     background: #faf7ff;
     font-family: inherit;
     font-size: 1.5rem;
     cursor: pointer;
-    padding: 15px;
-    transition: 0.2s;
+    padding: 12px;
 }
 
-.choice:hover {
-    transform: scale(1.08);
-    background: #f0e6ff;
+.choice:hover { transform: scale(1.08); background: #f0e6ff; }
+
+.choice:disabled, .fun-button:disabled {
+    cursor: default;
+    opacity: 0.65;
+    transform: none;
 }
 
 .color-choice {
-    width: 105px;
-    height: 105px;
+    width: 95px;
+    height: 95px;
     border-radius: 50%;
     border: 5px solid white;
     box-shadow: 0 3px 8px #ddd;
 }
 
 .big-object {
-    font-size: 6rem;
-    margin: 15px;
+    font-size: clamp(2rem, 8vw, 5rem);
+    margin: 15px auto;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
 }
 
 .feedback {
     min-height: 55px;
-    font-size: 1.5rem;
+    font-size: 1.4rem;
     font-weight: bold;
     color: #53b983;
 }
@@ -206,22 +184,35 @@ main {
 .action-button {
     background: #a8e6cf;
     border: none;
-    padding: 15px 25px;
+    padding: 14px 22px;
     border-radius: 20px;
     font-family: inherit;
-    font-size: 1.2rem;
+    font-size: 1.1rem;
     font-weight: bold;
     cursor: pointer;
-    margin: 10px;
+    margin: 8px;
 }
 
-.action-button:hover {
-    transform: scale(1.05);
+.action-button:hover { transform: scale(1.05); }
+.back-button { background: #ffd2e2; }
+.hidden { display: none !important; }
+
+.fun-button {
+    border: 4px solid white;
+    border-radius: 25px;
+    background: #f4eaff;
+    font-size: 2.5rem;
+    padding: 12px;
+    margin: 5px;
+    min-width: 85px;
+    min-height: 85px;
+    cursor: pointer;
+    box-shadow: 0 4px 0 #e4d4f7;
+    transition: transform 0.15s;
 }
 
-.back-button {
-    background: #ffd2e2;
-}
+.fun-button:hover { transform: scale(1.12) rotate(5deg); }
+.fun-button:active { transform: scale(0.85); }
 
 footer {
     text-align: center;
@@ -229,23 +220,10 @@ footer {
     color: #9886b5;
 }
 
-.hidden {
-    display: none !important;
-}
-
 @media (max-width: 500px) {
-    nav button {
-        padding: 10px 12px;
-    }
-
-    .game-area {
-        padding: 15px;
-    }
-
-    .choice {
-        min-width: 75px;
-        min-height: 75px;
-    }
+    nav button { padding: 10px 12px; }
+    .game-area { padding: 15px; }
+    .choice { min-width: 70px; min-height: 70px; }
 }
 </style>
 </head>
@@ -271,27 +249,28 @@ footer {
 <section id="home">
     <div class="welcome">
         <h2>Welcome, Little Explorer! ✨</h2>
-        <p>Choose a game below. Let's learn something new!</p>
-        <p>🌻 You can do it! 🌻</p>
+        <p>Choose a game below. Let's have some fun!</p>
+        <p>🌻 You are amazing! 🌻</p>
     </div>
 
     <div class="game-grid">
+
         <div class="game-card card-color" onclick="startGame('color')">
             <div class="card-emoji">🎨</div>
             <h3>Color Pop</h3>
-            <p>Can you find the right color?</p>
+            <p>Find the right color!</p>
         </div>
 
         <div class="game-card card-shape" onclick="startGame('shape')">
             <div class="card-emoji">🔷</div>
             <h3>Shape Finder</h3>
-            <p>Let's learn our shapes!</p>
+            <p>Let's find shapes!</p>
         </div>
 
         <div class="game-card card-animal" onclick="startGame('animal')">
             <div class="card-emoji">🐮</div>
             <h3>Animal Friends</h3>
-            <p>Who lives on the farm or in the zoo?</p>
+            <p>Meet some silly animals!</p>
         </div>
 
         <div class="game-card card-count" onclick="startGame('count')">
@@ -299,6 +278,31 @@ footer {
             <h3>Counting Fun</h3>
             <p>Count the objects!</p>
         </div>
+
+        <div class="game-card card-bubble" onclick="startGame('bubble')">
+            <div class="card-emoji">🫧</div>
+            <h3>Bubble Pop</h3>
+            <p>Pop all the bubbles!</p>
+        </div>
+
+        <div class="game-card card-frog" onclick="startGame('frog')">
+            <div class="card-emoji">🐸</div>
+            <h3>Feed the Frog</h3>
+            <p>Feed Freddy some bugs!</p>
+        </div>
+
+        <div class="game-card card-magic" onclick="startGame('magic')">
+            <div class="card-emoji">🪄</div>
+            <h3>Magic Tap</h3>
+            <p>Make silly magic!</p>
+        </div>
+
+        <div class="game-card card-balloon" onclick="startGame('balloon')">
+            <div class="card-emoji">🎈</div>
+            <h3>Balloon Pop</h3>
+            <p>Pop balloons for stars!</p>
+        </div>
+
     </div>
 </section>
 
@@ -309,7 +313,7 @@ footer {
     <div class="choices" id="choices"></div>
     <div class="feedback" id="feedback"></div>
 
-    <button class="action-button" onclick="nextQuestion()">➡️ Next Question</button>
+    <button class="action-button" onclick="nextQuestion()">🔄 Play Again!</button>
     <button class="action-button back-button" onclick="showHome()">🏡 Home</button>
 </section>
 
@@ -326,43 +330,43 @@ let correctAnswer = "";
 let questionNumber = 0;
 
 const colors = [
-    {name: "Red", hex: "#ff4d4d"},
-    {name: "Blue", hex: "#4d91ff"},
-    {name: "Yellow", hex: "#ffd93d"},
-    {name: "Green", hex: "#55c878"},
-    {name: "Pink", hex: "#ff8fbd"},
-    {name: "Orange", hex: "#ff993d"},
-    {name: "Purple", hex: "#ae7aff"}
+    {name:"Red",hex:"#ff4d4d"},
+    {name:"Blue",hex:"#4d91ff"},
+    {name:"Yellow",hex:"#ffd93d"},
+    {name:"Green",hex:"#55c878"},
+    {name:"Pink",hex:"#ff8fbd"},
+    {name:"Orange",hex:"#ff993d"},
+    {name:"Purple",hex:"#ae7aff"}
 ];
 
 const shapes = [
-    {name: "Circle", emoji: "🔴"},
-    {name: "Square", emoji: "🟦"},
-    {name: "Triangle", emoji: "🔺"},
-    {name: "Star", emoji: "⭐"},
-    {name: "Heart", emoji: "❤️"},
-    {name: "Diamond", emoji: "💎"}
+    {name:"Circle",emoji:"🔴"},
+    {name:"Square",emoji:"🟦"},
+    {name:"Triangle",emoji:"🔺"},
+    {name:"Star",emoji:"⭐"},
+    {name:"Heart",emoji:"❤️"},
+    {name:"Diamond",emoji:"💎"}
 ];
 
 const animals = [
-    {name: "Cow", emoji: "🐮", sound: "Moo moo!"},
-    {name: "Dog", emoji: "🐶", sound: "Woof woof!"},
-    {name: "Cat", emoji: "🐱", sound: "Meow!"},
-    {name: "Duck", emoji: "🦆", sound: "Quack quack!"},
-    {name: "Pig", emoji: "🐷", sound: "Oink oink!"},
-    {name: "Lion", emoji: "🦁", sound: "Roar!"},
-    {name: "Sheep", emoji: "🐑", sound: "Baa baa!"},
-    {name: "Monkey", emoji: "🐵", sound: "Oo oo aa aa!"}
+    {name:"Cow",emoji:"🐮",sound:"Moo moo!"},
+    {name:"Dog",emoji:"🐶",sound:"Woof woof!"},
+    {name:"Cat",emoji:"🐱",sound:"Meow!"},
+    {name:"Duck",emoji:"🦆",sound:"Quack quack!"},
+    {name:"Pig",emoji:"🐷",sound:"Oink oink!"},
+    {name:"Lion",emoji:"🦁",sound:"Roar!"},
+    {name:"Sheep",emoji:"🐑",sound:"Baa baa!"},
+    {name:"Monkey",emoji:"🐵",sound:"Oo oo aa aa!"}
 ];
 
 const countItems = [
-    {emoji: "🍎", name: "apples"},
-    {emoji: "⭐", name: "stars"},
-    {emoji: "🐸", name: "frogs"},
-    {emoji: "🍓", name: "strawberries"},
-    {emoji: "🐥", name: "chicks"},
-    {emoji: "🎈", name: "balloons"},
-    {emoji: "🦋", name: "butterflies"}
+    {emoji:"🍎",name:"apples"},
+    {emoji:"⭐",name:"stars"},
+    {emoji:"🐸",name:"frogs"},
+    {emoji:"🍓",name:"strawberries"},
+    {emoji:"🐥",name:"chicks"},
+    {emoji:"🎈",name:"balloons"},
+    {emoji:"🦋",name:"butterflies"}
 ];
 
 function randomItem(arr) {
@@ -385,30 +389,67 @@ function startGame(type) {
 
     document.getElementById("home").classList.add("hidden");
     document.getElementById("game").classList.add("active");
-    document.getElementById("feedback").textContent = "";
 
     const titles = {
-        color: "🎨 Color Pop",
-        shape: "🔷 Shape Finder",
-        animal: "🐾 Animal Friends",
-        count: "🔢 Counting Fun"
+        color:"🎨 Color Pop",
+        shape:"🔷 Shape Finder",
+        animal:"🐾 Animal Friends",
+        count:"🔢 Counting Fun",
+        bubble:"🫧 Bubble Pop",
+        frog:"🐸 Feed the Frog",
+        magic:"🪄 Magic Tap",
+        balloon:"🎈 Balloon Pop"
     };
 
     document.getElementById("game-title").textContent = titles[type];
-
     nextQuestion();
 }
 
 function nextQuestion() {
     questionNumber++;
+
     document.getElementById("feedback").textContent = "";
+    document.getElementById("feedback").style.color = "#53b983";
     document.getElementById("object").innerHTML = "";
     document.getElementById("choices").innerHTML = "";
 
-    if (currentGame === "color") makeColorQuestion();
-    if (currentGame === "shape") makeShapeQuestion();
-    if (currentGame === "animal") makeAnimalQuestion();
-    if (currentGame === "count") makeCountQuestion();
+    if(currentGame === "color") makeColorQuestion();
+    if(currentGame === "shape") makeShapeQuestion();
+    if(currentGame === "animal") makeAnimalQuestion();
+    if(currentGame === "count") makeCountQuestion();
+    if(currentGame === "bubble") makeBubbleGame();
+    if(currentGame === "frog") makeFrogGame();
+    if(currentGame === "magic") makeMagicGame();
+    if(currentGame === "balloon") makeBalloonGame();
+}
+
+function checkAnswer(answer) {
+    const feedback = document.getElementById("feedback");
+
+    if(answer === correctAnswer) {
+        score++;
+        document.getElementById("score").textContent = score;
+
+        feedback.style.color = "#53b983";
+        feedback.textContent = randomItem([
+            "🎉 Great job! +1 star!",
+            "🌟 You're amazing! +1 star!",
+            "👏 Hooray! +1 star!",
+            "🦄 Wonderful! +1 star!",
+            "🥳 You did it! +1 star!",
+            "💖 Super smart! +1 star!"
+        ]);
+
+        say("Great job!");
+
+        document.querySelectorAll("#choices .choice").forEach(btn => {
+            btn.disabled = true;
+        });
+    } else {
+        feedback.style.color = "#ff8b73";
+        feedback.textContent = "Oops! Try again! 💪";
+        say("Try again!");
+    }
 }
 
 function makeColorQuestion() {
@@ -420,7 +461,7 @@ function makeColorQuestion() {
 
     const options = shuffle([
         answer,
-        ...shuffle(colors.filter(c => c.name !== answer.name)).slice(0, 3)
+        ...shuffle(colors.filter(c => c.name !== answer.name)).slice(0,3)
     ]);
 
     options.forEach(color => {
@@ -442,7 +483,7 @@ function makeShapeQuestion() {
 
     const options = shuffle([
         answer,
-        ...shuffle(shapes.filter(s => s.name !== answer.name)).slice(0, 3)
+        ...shuffle(shapes.filter(s => s.name !== answer.name)).slice(0,3)
     ]);
 
     options.forEach(shape => {
@@ -458,21 +499,18 @@ function makeAnimalQuestion() {
     const answer = randomItem(animals);
     correctAnswer = answer.name;
 
-    document.getElementById("question").textContent =
-        "What animal is this?";
-
+    document.getElementById("question").textContent = "What animal is this?";
     document.getElementById("object").textContent = answer.emoji;
 
     const soundBtn = document.createElement("button");
     soundBtn.className = "action-button";
     soundBtn.textContent = "🔊 Hear a sound";
     soundBtn.onclick = () => say(answer.sound);
-
     document.getElementById("choices").appendChild(soundBtn);
 
     const options = shuffle([
         answer,
-        ...shuffle(animals.filter(a => a.name !== answer.name)).slice(0, 3)
+        ...shuffle(animals.filter(a => a.name !== answer.name)).slice(0,3)
     ]);
 
     options.forEach(animal => {
@@ -493,13 +531,12 @@ function makeCountQuestion() {
         "How many " + item.name + " do you see?";
 
     document.getElementById("object").textContent =
-        item.emoji.repeat(number);
+        (item.emoji + " ").repeat(number);
 
     let options = new Set([number]);
 
-    while (options.size < 4) {
-        let n = Math.floor(Math.random() * 10) + 1;
-        options.add(n);
+    while(options.size < 4) {
+        options.add(Math.floor(Math.random() * 10) + 1);
     }
 
     shuffle([...options]).forEach(n => {
@@ -511,39 +548,119 @@ function makeCountQuestion() {
     });
 }
 
-function checkAnswer(answer) {
-    const feedback = document.getElementById("feedback");
+// FUN GAME 1: BUBBLE POP
+function makeBubbleGame() {
+    document.getElementById("question").textContent =
+        "Tap the bubbles to pop them! 🫧";
 
-    if (answer === correctAnswer) {
-        score++;
-        document.getElementById("score").textContent = score;
+    const playground = document.getElementById("choices");
 
-        const celebrations = [
-            "🎉 Great job!",
-            "🌟 You're amazing!",
-            "👏 Hooray!",
-            "🦄 Wonderful!",
-            "🥳 You did it!",
-            "💖 Super smart!"
-        ];
+    for(let i = 0; i < 15; i++) {
+        const bubble = document.createElement("button");
+        bubble.className = "fun-button";
+        bubble.textContent = "🫧";
 
-        feedback.textContent = randomItem(celebrations) + " +1 star!";
-        say("Great job!");
+        bubble.onclick = () => {
+            if(bubble.disabled) return;
 
-        // Prevent earning more stars on the same question
-        document.querySelectorAll(".choice").forEach(btn => {
+            bubble.disabled = true;
+            bubble.textContent = "💨";
+            score++;
+            document.getElementById("score").textContent = score;
+            document.getElementById("feedback").textContent = "POP! 🎉 +1 star!";
+        };
+
+        playground.appendChild(bubble);
+    }
+}
+
+// FUN GAME 2: FEED THE FROG
+function makeFrogGame() {
+    document.getElementById("question").textContent =
+        "Tap the bugs to feed Freddy! 🐸";
+
+    document.getElementById("object").textContent = "🐸";
+
+    const playground = document.getElementById("choices");
+
+    for(let i = 0; i < 12; i++) {
+        const bug = document.createElement("button");
+        bug.className = "fun-button";
+        bug.textContent = randomItem(["🪰","🦋","🐛","🐞"]);
+
+        bug.onclick = () => {
+            if(bug.disabled) return;
+
+            bug.disabled = true;
+            bug.textContent = "😋";
+            score++;
+            document.getElementById("score").textContent = score;
+            document.getElementById("feedback").textContent =
+                "Yummy! Ribbit! 🐸 +1 star!";
+        };
+
+        playground.appendChild(bug);
+    }
+}
+
+// FUN GAME 3: MAGIC TAP
+function makeMagicGame() {
+    document.getElementById("question").textContent =
+        "Tap an object to turn it into something silly! 🪄";
+
+    document.getElementById("object").textContent = "✨";
+
+    const playground = document.getElementById("choices");
+    const objects = ["🐱","🐶","🍓","🚗","🦄","🐸","🍕","🐵"];
+    const silly = ["🎩","👑","🕶️","🦋","🌈","💖","👻","🎉"];
+
+    objects.forEach(original => {
+        const magic = document.createElement("button");
+        magic.className = "fun-button";
+        magic.textContent = original;
+
+        magic.onclick = () => {
+            if(magic.disabled) return;
+
+            magic.textContent = randomItem(silly);
+            magic.disabled = true;
+            score++;
+            document.getElementById("score").textContent = score;
+            document.getElementById("feedback").textContent = "MAGIC! ✨ +1 star!";
+        };
+
+        playground.appendChild(magic);
+    });
+}
+
+// FUN GAME 4: BALLOON POP
+function makeBalloonGame() {
+    document.getElementById("question").textContent =
+        "Pop the balloons! 🎈";
+
+    const playground = document.getElementById("choices");
+
+    for(let i = 0; i < 15; i++) {
+        const btn = document.createElement("button");
+        btn.className = "fun-button";
+        btn.textContent = randomItem(["🎈","🎈","🎈","🎈","🎈"]);
+
+        btn.onclick = () => {
+            if(btn.disabled) return;
+
             btn.disabled = true;
-            btn.style.opacity = "0.6";
-        });
-    } else {
-        feedback.style.color = "#ff8b73";
-        feedback.textContent = "Oops! Try again! 💪";
-        say("Try again!");
+            btn.textContent = "💥";
+            score++;
+            document.getElementById("score").textContent = score;
+            document.getElementById("feedback").textContent = "POP POP POP! 🎉 +1 star!";
+        };
+
+        playground.appendChild(btn);
     }
 }
 
 function say(text) {
-    if (!("speechSynthesis" in window)) return;
+    if(!("speechSynthesis" in window)) return;
 
     window.speechSynthesis.cancel();
 
@@ -553,7 +670,6 @@ function say(text) {
     window.speechSynthesis.speak(msg);
 }
 
-// Start with the home page
 showHome();
 </script>
 
